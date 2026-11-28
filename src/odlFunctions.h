@@ -45,9 +45,6 @@
 # if defined(__OBJC__)
 #  import <Foundation/Foundation.h>
 # endif // defined(__OBJC__)
-# if defined(__APPLE__)
-#  include <CoreGraphics/CGGeometry.h>
-# endif // defined(__APPLE__)
 
 # if defined(__cplusplus)
 #  include <string>
@@ -90,14 +87,14 @@
 # if (! defined(MAC_OR_LINUX_))
   /* TRUE if non-Windows, FALSE if Windows. */
 #  if defined(__APPLE__)
-#   define MAC_OR_LINUX_ TRUE
-#   define LINUX_ FALSE
+#   define MAC_OR_LINUX_    TRUE
+#   define LINUX_           FALSE
 #  elif defined(__linux__)
-#   define MAC_OR_LINUX_ TRUE
-#   define LINUX_ TRUE
+#   define MAC_OR_LINUX_    TRUE
+#   define LINUX_           TRUE
 #  else // ! defined(__linux__)
-#   define MAC_OR_LINUX_ BSD_
-#   define LINUX_ FALSE
+#   define MAC_OR_LINUX_    BSD_
+#   define LINUX_           FALSE
 #  endif // ! defined(__linux__)
 # endif // ! defined(MAC_OR_LINUX_)
 
@@ -472,18 +469,6 @@ extern "C"
         (ODL_Std_Params,
          const char *   val);
 
-# if defined(__APPLE__)
-    /*! @brief Write a size function exit string to the log.
-     @param[in] fileName The name of the source file containing the call to this function.
-     @param[in] funcName The name of the calling function.
-     @param[in] lineNumber The line number in the source file where the call occurs.
-     @param[in] val The value being returned by the function. */
-    void
-    ODLExitSize_
-        (ODL_Std_Params,
-         const CGSize   val);
-# endif // defined(__APPLE__)
-
     /*! @brief Write a throw/integer function exit string to the log.
      @param[in] fileName The name of the source file containing the call to this function.
      @param[in] funcName The name of the calling function.
@@ -826,20 +811,6 @@ extern "C"
          const void *   objPtr,
          const char *   val);
 
-# if defined(__APPLE__)
-    /*! @brief Write a size method exit string to the log.
-     @param[in] fileName The name of the source file containing the call to this function.
-     @param[in] funcName The name of the calling function.
-     @param[in] lineNumber The line number in the source file where the call occurs.
-     @param[in] objPtr The this/self pointer for the caller.
-     @param[in] val The value being returned by the method. */
-    void
-    ODLObjExitSize_
-        (ODL_Std_Params,
-         const void *   objPtr,
-         const CGSize   val);
-# endif // defined(__APPLE__)
-
     /*! @brief Write a throw/integer method exit string to the log.
      @param[in] fileName The name of the source file containing the call to this function.
      @param[in] funcName The name of the calling function.
@@ -1045,20 +1016,6 @@ extern "C"
          const char *   val3,
          const char *   text4,
          const char *   val4);
-
-# if defined(__APPLE__)
-    /*! @brief Write a size to the log.
-     @param[in] fileName The name of the source file containing the call to this function.
-     @param[in] funcName The name of the calling function.
-     @param[in] lineNumber The line number in the source file where the call occurs.
-     @param[in] caption The caption for the value to be written.
-     @param[in] size The value to be written. */
-    void
-    ODLSize_
-        (ODL_Std_Params,
-         const char *   caption,
-         const CGSize   size);
-# endif // defined(__APPLE__)
 
     /*! @brief Write a (possibly unterminated) string to the log.
      @param[in] fileName The name of the source file containing the call to this function.

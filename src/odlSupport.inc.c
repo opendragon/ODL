@@ -512,17 +512,11 @@ odWriteTime_
 /*! @brief The format string to be used when logging a section of a memory region. */
 #  define ODL_FORMAT_PACKET_2_  " %s | %04X : %s| %s"
 
-/*! @brief The format string to be used with a rectangle value. */
-#  define ODL_FORMAT_RECT_      " %s[l: %g, t: %g, h: %g, w: %g]"
-
 /*! @brief The format string to be used with a single string value. */
 #  define ODL_FORMAT_S1_        " %s'%s'"
 
 /*! @brief The format string to be used with a pair of string values. */
 #  define ODL_FORMAT_S2_        " %s'%s', %s'%s'"
-
-/*! @brief The format string to be used with a size value. */
-#  define ODL_FORMAT_SIZE_      " %s[h: %g, w: %g]"
 
 /*! @brief The format string to be used with a (possibly unterminated) string value. */
 #  define ODL_FORMAT_SP_        " %s'%.*s'"
@@ -1518,39 +1512,6 @@ ODLExitS_
     ODL_FREE_PREFIX_();
     ODL_FREE_INDENT_();
 } // ODLExitS_
-
-#  if defined(__APPLE__)
-EXTERN_C void
-ODLExitSize_
-    (ODL_Std_Params,
-     const CGSize   val)
-{
-    const char *    rootName = odFileNameRoot_(fileName);
-
-    odDecreaseIndent_();
-    ODL_CREATE_INDENT_();
-    ODL_CREATE_PREFIX_();
-    if (lOdLogFile_)
-    {
-        odWriteTime_(lOdLogFile_);
-        fprintf(lOdLogFile_, ODL_FUNC_FORMAT_ ODL_FORMAT_SIZE_ "\n", ODL_FUNC_PREFIX_(rootName),
-                ODL_EXIT_VALUE_, val.height, val.width);
-        fflush(lOdLogFile_);
-    }
-    else
-    {
-#   if defined(__OBJC__)
-        NSLog(@ODL_FUNC_FORMAT_ ODL_FORMAT_SIZE_, ODL_FUNC_PREFIX_(rootName), ODL_EXIT_VALUE_,
-              val.height, val.width);
-#   else // ! defined(__OBJC__)
-        syslog(ODL_LEVEL_, ODL_FUNC_FORMAT_ ODL_FORMAT_SIZE_, ODL_FUNC_PREFIX_(rootName),
-               ODL_EXIT_VALUE_, val.height, val.width);
-#   endif // ! defined(__OBJC__)
-    }
-    ODL_FREE_PREFIX_();
-    ODL_FREE_INDENT_();
-} // ODLExitSize_
-#  endif // defined(__APPLE__)
 
 EXTERN_C void
 ODLExitThrowI_
@@ -2726,40 +2687,6 @@ ODLObjExitS_
     ODL_FREE_INDENT_();
 } // ODLObjExitS_
 
-#  if defined(__APPLE__)
-EXTERN_C void
-ODLObjExitSize_
-    (ODL_Std_Params,
-     const void *   objPtr,
-     const CGSize   val)
-{
-    const char *    rootName = odFileNameRoot_(fileName);
-
-    odDecreaseIndent_();
-    ODL_CREATE_INDENT_();
-    ODL_CREATE_PREFIX_();
-    if (lOdLogFile_)
-    {
-        odWriteTime_(lOdLogFile_);
-        fprintf(lOdLogFile_, ODL_METHOD_FORMAT_ ODL_FORMAT_SIZE_ "\n", ODL_METHOD_PREFIX_(rootName),
-                ODL_EXIT_VALUE_, val.height, val.width);
-        fflush(lOdLogFile_);
-    }
-    else
-    {
-#   if defined(__OBJC__)
-        NSLog(@ODL_METHOD_FORMAT_ ODL_FORMAT_SIZE_, ODL_METHOD_PREFIX_(rootName), ODL_EXIT_VALUE_,
-              val.height, val.width);
-#   else // ! defined(__OBJC__)
-        syslog(ODL_LEVEL_, ODL_METHOD_FORMAT_ ODL_FORMAT_SIZE_, ODL_METHOD_PREFIX_(rootName),
-               ODL_EXIT_VALUE_, val.height, val.width);
-#   endif // ! defined(__OBJC__)
-    }
-    ODL_FREE_PREFIX_();
-    ODL_FREE_INDENT_();
-} // ODLObjExitSize_
-#  endif // defined(__APPLE__)
-
 EXTERN_C void
 ODLObjExitThrowI_
     (ODL_Std_Params,
@@ -3379,39 +3306,6 @@ ODLS4_
     ODL_FREE_PREFIX_();
     ODL_FREE_INDENT_();
 } // ODLS4_
-
-#  if defined(__APPLE__)
-EXTERN_C void
-ODLSize_
-    (ODL_Std_Params,
-     const char *   caption,
-     const CGSize   size)
-{
-    const char *    rootName = odFileNameRoot_(fileName);
-
-    ODL_CREATE_INDENT_();
-    ODL_CREATE_PREFIX_();
-    if (lOdLogFile_)
-    {
-        odWriteTime_(lOdLogFile_);
-        fprintf(lOdLogFile_, ODL_FUNC_FORMAT_ ODL_FORMAT_SIZE_ "\n", ODL_FUNC_PREFIX_(rootName),
-                caption, size.height, size.width);
-        fflush(lOdLogFile_);
-    }
-    else
-    {
-#   if defined(__OBJC__)
-        NSLog(@ODL_FUNC_FORMAT_ ODL_FORMAT_SIZE_, ODL_FUNC_PREFIX_(rootName), caption, size.height,
-              size.width);
-#   else // ! defined(__OBJC__)
-        syslog(ODL_LEVEL_, ODL_FUNC_FORMAT_ ODL_FORMAT_SIZE_, ODL_FUNC_PREFIX_(rootName),
-               caption, size.height, size.width);
-#   endif // ! defined(__OBJC__)
-    }
-    ODL_FREE_PREFIX_();
-    ODL_FREE_INDENT_();
-} // ODLRect_
-#  endif // defined(__APPLE__)
 
 EXTERN_C void
 ODLSp_

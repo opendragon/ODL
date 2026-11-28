@@ -37,7 +37,7 @@
 #--------------------------------------------------------------------------------------------------
 
 set(odl_VERSION_MAJOR 1)
-set(odl_VERSION_MINOR 5)
+set(odl_VERSION_MINOR 6)
 set(odl_VERSION_PATCH 0)
 set(odl_VERSION "${odl_VERSION_MAJOR}.${odl_VERSION_MINOR}.${odl_VERSION_PATCH}")
 set(odl_COMPANY "OpenDragon")

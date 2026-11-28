@@ -82,10 +82,8 @@
 # undef ODL_EXIT_I
 # undef ODL_EXIT_O
 # undef ODL_EXIT_P
-# undef ODL_EXIT_RECT
 # undef ODL_EXIT_S
 # undef ODL_EXIT_s
-# undef ODL_EXIT_SIZE
 # undef ODL_EXIT_THROW_I
 # undef ODL_EXIT_THROW_S
 # undef ODL_EXIT_THROW_X
@@ -110,10 +108,8 @@
 # undef ODL_OBJEXIT_I
 # undef ODL_OBJEXIT_O
 # undef ODL_OBJEXIT_P
-# undef ODL_OBJEXIT_RECT
 # undef ODL_OBJEXIT_S
 # undef ODL_OBJEXIT_s
-# undef ODL_OBJEXIT_SIZE
 # undef ODL_OBJEXIT_THROW_I
 # undef ODL_OBJEXIT_THROW_S
 # undef ODL_OBJEXIT_THROW_X
@@ -123,7 +119,6 @@
 # undef ODL_P3
 # undef ODL_P4
 # undef ODL_PACKET
-# undef ODL_RECT
 # undef ODL_S1
 # undef ODL_S1s
 # undef ODL_S2
@@ -132,7 +127,6 @@
 # undef ODL_S3s
 # undef ODL_S4
 # undef ODL_S4s
-# undef ODL_SIZE
 # undef ODL_Sp
 # undef ODL_TIME
 # undef ODL_X1
@@ -282,24 +276,10 @@
 #  define ODL_EXIT_P(val) \
         ODLExitP_(ODL_Std_Args, val)
 
-#  if defined(__APPLE__)
-/*! @brief Write a rectangle function exit string to the log.
- @param[in] val The value being returned by the function. */
-#   define ODL_EXIT_RECT(val) \
-        ODLExitRect_(ODL_Std_Args, val)
-#  endif // defined(__APPLE__)
-
 /*! @brief Write a string function exit string to the log.
  @param[in] val The value being returned by the function. */
 #  define ODL_EXIT_S(val) \
         ODLExitS_(ODL_Std_Args, val)
-
-#  if defined(__APPLE__)
-/*! @brief Write a size function exit string to the log.
- @param[in] val The value being returned by the function. */
-#   define ODL_EXIT_SIZE(val) \
-        ODLExitSize_(ODL_Std_Args, val)
-#  endif // defined(__APPLE__)
 
 /*! @brief Write a throw/integer function exit string to the log.
  @param[in] val The value being thrown by the function. */
@@ -438,24 +418,10 @@
 #  define ODL_OBJEXIT_P(val) \
         ODLObjExitP_(ODL_Std_Args, ODL_SELF_OR_THIS_OR_NULL_, val)
 
-#  if defined(__APPLE__)
-/*! @brief Write a rectangle method exit string to the log.
- @param[in] val The value being returned by the method. */
-#   define ODL_OBJEXIT_RECT(val) \
-        ODLObjExitRect_(ODL_Std_Args, ODL_SELF_OR_THIS_OR_NULL_, val)
-#  endif // defined(__APPLE__)
-
 /*! @brief Write a string method exit string to the log.
  @param[in] val The value being returned by the method. */
 #  define ODL_OBJEXIT_S(val) \
         ODLObjExitS_(ODL_Std_Args, ODL_SELF_OR_THIS_OR_NULL_, val)
-
-#  if defined(__APPLE__)
-/*! @brief Write a size method exit string to the log.
- @param[in] val The value being returned by the method. */
-#   define ODL_OBJEXIT_SIZE(val) \
-        ODLObjExitSize_(ODL_Std_Args, ODL_SELF_OR_THIS_OR_NULL_, val)
-#  endif // defined(__APPLE__)
 
 /*! @brief Write a throw/integer method exit string to the log.
  @param[in] val The value being thrown by the method. */
@@ -510,13 +476,6 @@
 #  define ODL_PACKET(caption, buffer, size) \
         ODLPacket_(ODL_Std_Args, caption, buffer, size)
 
-#  if defined(__APPLE__)
-/*! @brief Write a rectangle to the log.
- @param[in] rect The value to be written. */
-#   define ODL_RECT(rect) \
-ODLRect_(ODL_Std_Args, #rect ": ", rect)
-#  endif // defined(__APPLE__)
-
 /*! @brief Write a string value to the log.
  @param[in] val1 The value to be written. */
 #  define ODL_S1(val1) \
@@ -568,13 +527,6 @@ ODLRect_(ODL_Std_Args, #rect ": ", rect)
  @param[in] val4 The fourth value to be written. */
 # define ODL_S4s(val1, val2, val3, val4) \
         ODLS4_(ODL_Std_Args, #val1 ": ", val1.c_str(), #val2 ": ", val2.c_str(), #val3 ": ", val3.c_str(), #val4 ": ", val4.c_str())
-
-#  if defined(__APPLE__)
-/*! @brief Write a size to the log.
- @param[in] size The value to be written. */
-#   define ODL_SIZE(size) \
-        ODLSize_(ODL_Std_Args, #size ": ", size)
-#  endif // defined(__APPLE__)
 
 /*! @brief Write a (possibly unterminated) string to the log.
  @param[in] text The caption for the value to be written.
@@ -728,21 +680,9 @@ ODLRect_(ODL_Std_Args, #rect ": ", rect)
  @param[in] val The value being returned by the function. */
 #  define ODL_EXIT_P(val) /* */
 
-#  if defined(__APPLE__)
-/*! @brief Write a rectangle function exit string to the log.
- @param[in] val The value being returned by the function. */
-#   define ODL_EXIT_RECT(val) /* */
-#  endif // defined(__APPLE__)
-
 /*! @brief Write a string function exit string to the log.
  @param[in] val The value being returned by the function. */
 #  define ODL_EXIT_S(val) /* */
-
-#  if defined(__APPLE__)
-/*! @brief Write a size function exit string to the log.
- @param[in] val The value being returned by the function. */
-#   define ODL_EXIT_SIZE(val) /* */
-#  endif // defined(__APPLE__)
 
 /*! @brief Write a throw/integer function exit string to the log.
  @param[in] val The value being thrown by the function. */
@@ -857,21 +797,9 @@ ODLRect_(ODL_Std_Args, #rect ": ", rect)
  @param[in] val The value being returned by the method. */
 #  define ODL_OBJEXIT_P(val) /* */
 
-#  if defined(__APPLE__)
-/*! @brief Write a rectangle method exit string to the log.
- @param[in] val The value being returned by the method. */
-#   define ODL_OBJEXIT_RECT(val) /* */
-#  endif // defined(__APPLE__)
-
 /*! @brief Write a string method exit string to the log.
  @param[in] val The value being returned by the method. */
 #  define ODL_OBJEXIT_S(val) /* */
-
-#  if defined(__APPLE__)
-/*! @brief Write a size method exit string to the log.
- @param[in] val The value being returned by the method. */
-#   define ODL_OBJEXIT_SIZE(val) /* */
-#  endif // defined(__APPLE__)
 
 /*! @brief Write a throw/integer method exit string to the log.
  @param[in] val The value being thrown by the method. */
@@ -917,12 +845,6 @@ ODLRect_(ODL_Std_Args, #rect ": ", rect)
  @param[in] size The number of bytes to be written. */
 #  define ODL_PACKET(caption, buffer, size) /* */
 
-#  if defined(__APPLE__)
-/*! @brief Write a rectangle to the log.
- @param[in] rect The value to be written. */
-#   define ODL_RECT(rect) /* */
-#  endif // defined(__APPLE__)
-
 /*! @brief Write a string value to the log.
  @param[in] val1 The value to be written. */
 #  define ODL_S1(val1) /* */
@@ -966,12 +888,6 @@ ODLRect_(ODL_Std_Args, #rect ": ", rect)
  @param[in] val3 The third value to be written.
  @param[in] val4 The fourth value to be written. */
 # define ODL_S4s(val1, val2, val3, val4) /* */
-
-#  if defined(__APPLE__)
-/*! @brief Write a size to the log.
- @param[in] size The value to be written. */
-#   define ODL_SIZE(size) /* */
-#  endif // defined(__APPLE__)
 
 /*! @brief Write a (possibly unterminated) string to the log.
  @param[in] text The caption for the value to be written.
