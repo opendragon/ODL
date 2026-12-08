@@ -505,20 +505,20 @@
 /*! @brief Write a string value to the log.
  @param[in] val1 The value to be written. */
 # define ODL_S1s(val1) \
-        ODLS1_(ODL_Std_Args, #val1 ": ", val1.c_str())
+        ODLS1_(ODL_Std_Args, #val1 ": ", (val1).c_str())
 
 /*! @brief Write two string values to the log.
  @param[in] val1 The first value to be written.
  @param[in] val2 The second value to be written. */
 # define ODL_S2s(val1, val2) \
-        ODLS2_(ODL_Std_Args, #val1 ": ", val1.c_str(), #val2 ": ", val2.c_str())
+        ODLS2_(ODL_Std_Args, #val1 ": ", (val1).c_str(), #val2 ": ", (val2).c_str())
 
 /*! @brief Write three string values to the log.
  @param[in] val1 The first value to be written.
  @param[in] val2 The second value to be written.
  @param[in] val3 The third value to be written. */
 # define ODL_S3s(val1, val2, val3) \
-        ODLS3_(ODL_Std_Args, #val1 ": ", val1.c_str(), #val2 ": ", val2.c_str(), #val3 ": ", val3.c_str())
+        ODLS3_(ODL_Std_Args, #val1 ": ", (val1).c_str(), #val2 ": ", (val2).c_str(), #val3 ": ", (val3).c_str())
 
 /*! @brief Write four string values to the log.
  @param[in] val1 The first value to be written.
@@ -526,7 +526,7 @@
  @param[in] val3 The third value to be written.
  @param[in] val4 The fourth value to be written. */
 # define ODL_S4s(val1, val2, val3, val4) \
-        ODLS4_(ODL_Std_Args, #val1 ": ", val1.c_str(), #val2 ": ", val2.c_str(), #val3 ": ", val3.c_str(), #val4 ": ", val4.c_str())
+        ODLS4_(ODL_Std_Args, #val1 ": ", (val1).c_str(), #val2 ": ", (val2).c_str(), #val3 ": ", (val3).c_str(), #val4 ": ", (val4).c_str())
 
 /*! @brief Write a (possibly unterminated) string to the log.
  @param[in] text The caption for the value to be written.
@@ -928,11 +928,11 @@
 /*! @brief Write a string function exit string to the log.
  @param[in] val The value being returned by the function. */
 #  define ODL_EXIT_s(val) \
-        ODL_EXIT_S(val.c_str())
+        ODL_EXIT_S((val).c_str())
 
 /*! @brief Write a string method exit string to the log.
  @param[in] val The value being returned by the method. */
 #  define ODL_OBJEXIT_s(val) \
-        ODL_OBJEXIT_S(val.c_str())
+        ODL_OBJEXIT_S((val).c_str())
 
 #endif // ! defined(ODL_INCLUDE_H_)
